@@ -506,6 +506,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.1 — `cargo test -p mutable-gui --test model_layout` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T01 to P01-T03. `crates/mutable-gui/Cargo.toml` gains `uuid.workspace = true`; the ids, `Size`, `Grid`, `Frame` and `Binding` live in `model/layout.rs`; `Size`, `Grid`, `Frame`, `Orientation`, `Presentation`, `Align` and `Fit` also derive `Copy, Eq`.
 
 ### Step 1.2 — Theme, instance and package model
 
@@ -517,6 +518,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.2 — `cargo test -p mutable-gui --test model_theme` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T04. `Rgba` and `WindowSize` also derive `Copy, Eq`; `angle_deg` and `amount` are `f32`.
 
 ### Step 1.3 — Instance document encode and decode
 
@@ -528,6 +530,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.3 — `cargo test -p mutable-gui --test doc_instance` exits 0
 - Requirements: R-124
 - Screens: none
+- Ticketing: P01-T05, P01-T06. `crates/mutable-gui/src/lib.rs` gains `pub mod doc;`; the `DocError` texts are tested in `crates/mutable-gui/tests/doc_error.rs`.
 
 ### Step 1.4 — Parameter source and its fake
 
@@ -539,6 +542,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.4 — `cargo test -p mutable-gui --test fake_params` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T07, P01-T08. The trait is tested in `crates/mutable-gui/tests/params_info.rs`; `FakeParamSource` and `GestureEvent` are exported at the testkit root.
 
 ### Step 1.5 — Generated default layout
 
@@ -550,6 +554,8 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.5 — `cargo test -p mutable-gui --test generate` exits 0
 - Requirements: R-003, R-004, R-005, R-006
 - Screens: none
+- Guards: GD-4 applies. The generator places controls in declaration order only while the layout stays within 64 pages and 2,000 elements, counting each page's label and page tabs; the parameters that do not fit are left out (a group of 4,000 floats gives 40 pages, 1,920 knobs and 2,000 elements; 1,000 booleans give 979 switches and 2,000 elements; 70 one-float groups give 64 pages). Phase 2 adds the notice naming them with the notices of Step 2.10 (owner, 2026-11-23).
+- Ticketing: P01-T09.
 
 ### Step 1.6 — Contrast and the built-in themes from tokens.css
 
@@ -561,6 +567,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.6 — `cargo test -p mutable-gui --test theme_builtin` exits 0
 - Requirements: R-104, R-105, R-107, R-109
 - Screens: none
+- Ticketing: P01-T10, P01-T11. `contrast` and `is_readable` are tested in `crates/mutable-gui/tests/theme_contrast.rs`.
 
 ### Step 1.7 — Tool style and fonts
 
@@ -572,6 +579,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.7 — `cargo test -p mutable-gui --test theme_fonts` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T12, P01-T13. `crates/mutable-gui/src/theme/mod.rs` gains the module lines; the constants and the D-36 pairs are tested in `crates/mutable-gui/tests/theme_tool_style.rs`; `theme::fonts::definitions(&Theme) -> egui::FontDefinitions` is the testable part of `install`; `ICON_MENU` is laid out in the `material-icons` family.
 
 ### Step 1.8 — Canvas transform and window sizes
 
@@ -594,6 +602,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.9 — `cargo test -p mutable-gui --test render_view` exits 0
 - Requirements: R-102
 - Screens: none
+- Ticketing: P01-T15, P01-T16. `ResolvedTheme` also keeps each surface role's `Fill` (`fill(SurfaceRole) -> &Fill`), tested in `crates/mutable-gui/tests/theme_resolve.rs`; `ElementView` also carries `entries` (a selector's step labels, page tabs' page names) and `selected`; `render::drawn::DrawnElement` and `DrawnElement::new(element, view, band)` are created here; `theme/mod.rs` and `render/mod.rs` gain the module lines.
 
 ### Step 1.10 — Knob drawing and shared state marks
 
@@ -605,6 +614,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.10 — `cargo test -p mutable-gui --test render_knob` exits 0
 - Requirements: R-032
 - Screens: none
+- Ticketing: P01-T17. `render/mod.rs` gains the module lines; pictures land through `scope_allow`; a source scan in the test keeps `Color32` literals out of `knob.rs` and `state.rs`.
 
 ### Step 1.11 — Switch and selector drawing
 
@@ -616,6 +626,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.11 — `cargo test -p mutable-gui --test render_switch_selector` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T18. `render/mod.rs` gains the module lines; `selector::entries(info, params)` gives the labels; a fourth picture `crates/mutable-gui/tests/snapshots/controls-unbound.png` shows an unbound switch and segmented selector.
 
 ### Step 1.12 — Label, panel and page tabs drawing, and the drawing dispatch
 
@@ -627,6 +638,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.12 — `cargo test -p mutable-gui --test render_decor` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T19 (label and panel, picture `label-panel.png`) and P01-T20 (page tabs, fallback and dispatch; `label-panel-tabs.png` also shows a fader drawn by the fallback); `page_tabs::tab_rects` is the shared tab geometry; `draw_element` takes a `view_for` callback called once per element and group member.
 
 ### Step 1.13 — State cell
 
@@ -638,6 +650,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.13 — `cargo test -p mutable-gui --test persist_cell` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T21. `crates/mutable-gui/Cargo.toml` gains `arc-swap.workspace = true`; `store_incoming` leaves the kept mark as it is (the editor leaves preserving, Step 2.15).
 
 ### Step 1.14 — Gesture tracker and binding mapping
 
@@ -649,6 +662,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.14 — `cargo test -p mutable-gui --test perform_gesture` exits 0
 - Requirements: R-033
 - Screens: none
+- Ticketing: P01-T22, P01-T23. The binding mapping is tested in `crates/mutable-gui/tests/perform_binding.rs`.
 
 ### Step 1.15 — Knob, switch, selector and page-tab input rules
 
@@ -660,6 +674,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.15 — `cargo test -p mutable-gui --test perform_rules` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T24, P01-T25. `perform/mod.rs` gains the module lines; `tab_at` uses `render::page_tabs::tab_rects`.
 
 ### Step 1.16 — Editor state and the perform frame
 
@@ -671,10 +686,12 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.16 — `cargo test -p mutable-gui --test editor_perform` exits 0
 - Requirements: R-014, R-015, R-018, R-020, R-022, R-023, R-024, R-025, R-026, R-031
 - Screens: none
+- Guards: GD-3 holds, since there is no design mode yet. GD-7 applies: a control ignores input for a parameter the plugin does not have, and an unbound control records no gesture (owner, 2026-11-23).
+- Ticketing: P01-T26 (drawing, tested in `crates/mutable-gui/tests/editor_draw.rs`) and P01-T28 (input), with P01-T27 (Step 1.17) between them; until P01-T27 the first frame generates the document. `Corner` derives `Copy, Eq`; `EditorState` is `Send`.
 
 ### Step 1.17 — Defaults at first open and publication
 
-- Builds: `EditorState::resolve(&mut self, infos: &[ParamInfo])` resolves the document once per instance; the first `frame` calls it with `params.params()`, and the adapter calls it at `spawn` before reading the canvas and window size. When the cell holds `""`: the developer default is the generated layout (`generate::layout` over `params.params()`) with Studio Dark (D-28) and no assets, current page the first, window `initial_window(canvas)`; the result is encoded and `StateCell::publish`ed (R-112). When the cell holds a string: it is decoded with `doc::decode_instance` (failure handling arrives in Step 2.13). `EditorState` remembers the cell generation it decoded and, at the start of every frame, decodes again when `generation()` changed (R-116 path, completed in Step 2.14). After every change of current page or window size the editor publishes a new encoding.
+- Builds: `EditorState::resolve(&mut self, infos: &[ParamInfo])` resolves the document once per instance; the first `frame` calls it with `params.params()`, and the adapter calls it at `spawn` before reading the canvas and window size. When the cell holds `""`: the developer default is the generated layout (`generate::layout` over `params.params()`) with Studio Dark (D-28) and no assets, current page the first, window `initial_window(canvas)`; the result is encoded and `StateCell::publish`ed (R-112). When the cell holds a string: it is decoded with `doc::decode_instance`; until Steps 2.13–2.14 add the notice, a string that fails to decode gives the generated default and is kept with `StateCell::keep_unreadable`, so no page or window change publishes over it (owner, 2026-11-23). `EditorState` remembers the cell generation it decoded and, at the start of every frame, decodes again when `generation()` changed (R-116 path, completed in Step 2.14). After every change of current page or window size the editor publishes a new encoding.
 - Files: `crates/mutable-gui/src/editor/defaults.rs`, `crates/mutable-gui/src/editor/mod.rs`, `crates/mutable-gui/tests/editor_defaults.rs`
 - Libraries: none
 - Commands: `cargo test -p mutable-gui --test editor_defaults`
@@ -682,6 +699,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.17 — `cargo test -p mutable-gui --test editor_defaults` exits 0
 - Requirements: R-112
 - Screens: none
+- Ticketing: P01-T27. `EditorState::set_current_page(PageId)` makes a page current and publishes; a later readable cell string calls `StateCell::discard_kept`.
 
 ### Step 1.18 — Window size kept
 
@@ -693,6 +711,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.18 — `cargo test -p mutable-gui --test editor_window` exits 0
 - Requirements: R-060, R-061
 - Screens: none
+- Ticketing: P01-T29. The R-061 case is a new instance over 17 floats (generated canvas 752 × 436): Phase 1 generates no 800 × 500 canvas, and `initial_window(800 × 500)` is proven in Step 1.8.
 
 ### Step 1.19 — Menu button
 
@@ -704,10 +723,11 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.19 — `cargo test -p mutable-gui --test chrome_menu_button` exits 0
 - Requirements: R-010, R-149
 - Screens: none
+- Ticketing: P01-T30 (the button; `menu_button::rect`, `target_opacity` and `show` are public) and P01-T31 (its wiring into the editor; R-010 is tested in `crates/mutable-gui/tests/chrome_editor_menu.rs`).
 
 ### Step 1.20 — Editor menu with the page list
 
-- Builds: `render::chrome::editor_menu` opens above the menu button as an `egui::Area` (tool style: bg #17181B, outline, radius 6, shadow, rows 24 px, Inter 12 px): a header with the plugin name and "mutable-gui" in muted text, then "Pages" as a section head (11 px, uppercase, tracking 0.06 em) and one row per page with a check on the current one. Choosing a page makes it current and closes the menu (R-011). Escape and a click outside close it. Later steps add their entries to this file once each (5.4) or in their own submenu files (8.11).
+- Builds: `render::chrome::editor_menu` opens toward the window's centre as an `egui::Area` (above the button in the bottom corners, below it in the top corners, aligned to the button's outer edge; owner, 2026-11-23) (tool style: bg #17181B, outline, radius 6, shadow, rows 24 px, Inter 12 px): a header with the plugin name and "mutable-gui" in muted text, then "Pages" as a section head (11 px, uppercase, tracking 0.06 em) and one row per page with a check on the current one. Choosing a page makes it current and closes the menu (R-011). Escape and a click outside close it. Later steps add their entries to this file once each (5.4) or in their own submenu files (8.11).
 - Files: `crates/mutable-gui/src/render/chrome/editor_menu.rs`, `crates/mutable-gui/src/render/chrome/mod.rs`, `crates/mutable-gui/tests/chrome_editor_menu.rs`
 - Libraries: egui
 - Commands: `cargo test -p mutable-gui --test chrome_editor_menu`
@@ -715,6 +735,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.20 — `cargo test -p mutable-gui --test chrome_editor_menu` exits 0
 - Requirements: R-011
 - Screens: none
+- Ticketing: P01-T31.
 
 ### Step 1.21 — Adapter parameter source
 
@@ -726,6 +747,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.21 — `cargo test -p mutable-gui-nice --test params` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T32, P01-T33. `crates/mutable-gui-testkit/src/lib.rs` gains `#[cfg(feature = "nice")] pub mod nice;`; `RecordingGuiContext` is tested in `crates/mutable-gui-testkit/tests/recording.rs`; the adapter also dev-depends on `egui`.
 
 ### Step 1.22 — Persisted field
 
@@ -737,6 +759,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.22 — `cargo test -p mutable-gui-nice --test persist` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T34. `PersistedUi::new(cell)`, `cell()` and `Default` (a fresh empty cell, which `RefParams::default()` needs in Step 2.12).
 
 ### Step 1.23 — Builder and editor of the adapter
 
@@ -748,6 +771,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.23 — `cargo test -p mutable-gui-nice --test builder` exits 0
 - Requirements: R-059
 - Screens: none
+- Ticketing: P01-T35. `MutableGui::config()`; `MutableGuiEditor::prepare() -> WindowSize` resolves and returns `window()` for `spawn`; the egui app is a public `MutableGuiApp` with `open`, `frame`, `resize` (logical size) and `close`; R-059's host answer is tested through `ResizeHint::adjust_size`.
 
 ### Step 1.24 — Reference plugin parameters
 
@@ -759,6 +783,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.24 — `cargo test -p mutable-gui-reference --test params` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T36 (declarations) and P01-T37 (texts and parsers, by edit). `RefParams::new(ui: PersistedUi)` and `Default`.
 
 ### Step 1.25 — Reference plugin DSP
 
@@ -770,10 +795,11 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.25 — `cargo test -p mutable-gui-reference --test dsp` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T38 also moves `RefFx::process` onto the DSP (from Step 1.26) and updates `examples/reference-plugin/tests/process_smoke.rs`: default parameters change the ramp, bypass passes it unchanged.
 
 ### Step 1.26 — Reference plugin with its editor
 
-- Builds: `RefFx` holds a `MutableGui` built with the identifiers of "Fixed names" (no embedded default yet), its `RefParams` take `ui: gui.persisted()`, `type Editor = MutableGuiEditor`, `editor()` returns `gui.editor(self.params.clone())`, and `process` reads `DspParams` once per block and calls `Dsp::process`. `examples/reference-plugin/tests/common/mod.rs` starts with `#![cfg(test)]` (D-49) and provides `reference_fixture(options) -> (EditorState, NiceParamSource)` over a fresh `RefParams` and a `RecordingGuiContext`, and `reference_harness(size, fixture)`. The reference crate's dev-dependency is the testkit with feature `nice`.
+- Builds: `RefFx` holds a `MutableGui` built with the identifiers of "Fixed names" (no embedded default yet), its `RefParams` take `ui: gui.persisted()`, `type Editor = MutableGuiEditor`, `editor()` returns `gui.editor(self.params.clone())`, and `process` reads `DspParams` once per block and calls `Dsp::process`. `examples/reference-plugin/tests/common/mod.rs` starts with `#![cfg(test)]` (D-49) and provides `reference_fixture(options: FixtureOptions) -> (EditorState, NiceParamSource)` over a fresh `RefParams` and a `RecordingGuiContext`, and `reference_harness(size, fixture)`; `FixtureOptions { embedded_default: Option<&'static [u8]>, menu_corner: Corner, design_mode: bool }` mirrors the builder, with `Default` = (`None`, `BottomRight`, `true`) (owner, 2026-11-23). The reference crate's dev-dependency is the testkit with feature `nice`.
 - Files: `examples/reference-plugin/src/lib.rs`, `examples/reference-plugin/Cargo.toml`, `examples/reference-plugin/tests/common/mod.rs`, `examples/reference-plugin/tests/round_trip.rs`
 - Libraries: nice-plug, nice-plug-egui, clap-validator
 - Commands: `cargo test -p mutable-gui-reference --test round_trip && cargo xtask bundle mutable-gui-reference --release && sh tools/validate-clap.sh`
@@ -781,6 +807,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.26 — `cargo test -p mutable-gui-reference --test round_trip && cargo xtask bundle mutable-gui-reference --release && sh tools/validate-clap.sh` exits 0
 - Requirements: R-110
 - Screens: none
+- Ticketing: P01-T39. `common/mod.rs` also provides `reference_fixture_with(params, options)` and starts with `#![allow(dead_code)]` after `#![cfg(test)]`, since each test binary uses part of it.
 
 ### Step 1.27 — S-13 generated default screen
 
@@ -792,6 +819,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.27 — `cargo test -p mutable-gui-reference --test screen_s13 && python3 tools/devpipe/run.py ui compare S-13` exits 0
 - Requirements: R-003
 - Screens: S-13
+- Ticketing: P01-T40; the picture lands through `scope_allow`.
 
 ### Step 1.28 — Documents at Phase 1 truth
 
@@ -803,6 +831,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.28 — `grep -q "I-03" docs/ARCHITECTURE.md && grep -q "S-13" docs/TESTING.md && ! grep -q "[<][<]" README.md docs/ARCHITECTURE.md docs/RUNBOOK.md docs/TESTING.md CHANGELOG.md` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T41 to P01-T45, one document each.
 
 ### Step 1.29 — Phase 1 check sheet
 
@@ -814,6 +843,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.29 — `grep -q "^Signed off: no" docs/qa/phase-01.md` exits 0
 - Requirements: none
 - Screens: none
+- Ticketing: P01-T46.
 
 ### Step 1.30 — [OWNER] Phase 1 host and screen check
 
@@ -825,6 +855,7 @@ recorded as D-48 in `design/DECISIONS.md`.
 - Gate: G1.30 — `grep -q "^Signed off: yes" docs/qa/phase-01.md` exits 0
 - Requirements: R-110
 - Screens: S-13
+- Ticketing: P01-T47, which also holds the exit demo.
 
 **Exit demo:** Following `README.md` and `docs/RUNBOOK.md`: bundle and install Reference FX, insert it on a Bitwig track, see the generated pages, drag Cutoff, flip Key Track, set Mode to HP from its dropdown, switch pages from the tabs and from the menu button, resize the window to both limits, save, close and reopen the project and find the same page and window size.
 
